@@ -4,18 +4,20 @@
 <html>
 <head>
     <title>Hospital Management System</title>
-    <link rel="stylesheet" href="<c:url value='/style/css/LoginHomeStyle.css'/>">
-    <script src="<c:url value='/style/js/LoginHomeSlideshow.js'/>"></script>
+    <link rel="stylesheet" href="<c:url value='/static/css/style.css'/>">
+    <script src="<c:url value='/static/js/LoginHomeSlideshow.js'/>"></script>
 </head>
 <body>
 
 <div class="header">
     <div class="left">
         <div class="datetime">${dateTime}</div>
-        <img src="file:///${imagePath}/logo.png" class="logo" alt="Hospital Logo"/>
+        <!-- Logo from mapped /images/ -->
+        <img src="<c:url value='/images/logo.png'/>" class="logo" alt="Hospital Logo"/>
     </div>
     <div class="right">
-        <div class="login"><img src="file:///${imagePath}/key.jpg" class="icon"/> Login</div>
+        <!-- Login icon from mapped /images/ -->
+         <button type="submit" class="login-btn">Login as Employee<img src="<c:url value='/images/key.jpg'/>" class="icon"/></button>
         <div class="nav">
             <a href="#">Home</a>
             <a href="#">Emergency Service</a>
@@ -26,7 +28,9 @@
 
 <div class="slideshow-container">
     <c:forEach var="img" items="${images}" varStatus="status">
-        <img class="mySlides" src="file:///${imagePath}/${img}" style="${status.index == 0 ? '' : 'display:none'}" />
+        <img class="mySlides"
+             src="<c:url value='/images/${img}'/>"
+             style="${status.index == 0 ? '' : 'display:none'}" />
     </c:forEach>
 </div>
 

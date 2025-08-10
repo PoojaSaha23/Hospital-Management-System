@@ -21,7 +21,8 @@ public class LoginHomeController {
     @GetMapping("/")
     public String loadHomePage(Model model) {
         // 1. Get current date & time
-        String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+        String dateTime = LocalDateTime.now()
+                .format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
         model.addAttribute("dateTime", dateTime);
 
         // 2. Get images from local folder
@@ -31,24 +32,27 @@ public class LoginHomeController {
         if (folder.exists() && folder.isDirectory()) {
             File[] files = folder.listFiles((dir, name) -> {
                 String lowercase = name.toLowerCase();
-                return lowercase.endsWith(".jpg") || lowercase.endsWith(".jpeg") || lowercase.endsWith(".png") || lowercase.endsWith(".gif");
+                return lowercase.endsWith(".jpg") ||
+                       lowercase.endsWith(".jpeg") ||
+                       lowercase.endsWith(".png") ||
+                       lowercase.endsWith(".gif");
             });
 
             if (files != null) {
-                Arrays.sort(files); // Optional: Sort alphabetically
+                Arrays.sort(files); // Optional: sort alphabetically
                 for (File file : files) {
-                    // Skip logo.png and key.jpg from slideshow
-                    if (!file.getName().equalsIgnoreCase("logo.png") && !file.getName().equalsIgnoreCase("key.jpg")) {
+                    // Skip logo and key icon from slideshow
+                    if (!file.getName().equalsIgnoreCase("logo.png") &&
+                        !file.getName().equalsIgnoreCase("key.jpg")) {
                         imageList.add(file.getName());
                     }
                 }
             }
         }
 
-        // 3. Pass imagePath and images to the JSP
-        model.addAttribute("imagePath", imageFolderPath.replace("\\", "/"));
+        // 3. Pass only file names
         model.addAttribute("images", imageList);
 
-        return "LoginHome";  // JSP file name in /views/
+        return "LoginHome";  // JSP file name
     }
 }
